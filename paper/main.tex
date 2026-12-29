@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\AS}{\operatorname{AS}}
+\newcommand{\Fac}{\mathcal F}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\hypersetup{pdftitle={Abelian squares shared by Sturmian factors},pdfauthor={Yuanhongde Wang}}
+\title{Abelian squares shared by Sturmian factors}
+\author{Yuanhongde Wang}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every Sturmian word and all sufficiently large $n$, at least
+$\lfloor n/5\rfloor$ different length-$n$ factors contain a common
+set of $\Omega(n^2)$ distinct abelian squares. Thus even for unbounded
+partial quotients the average over distinct factors is quadratic,
+answering the asymptotic question in the conclusion of Fici, Mignosi
+and Shallit. We give another proof of their uniform criterion, hence
+of the known negative answer to Fici's Dagstuhl Question 4.
+Equal-parity cuts around a factor with no short period give distinct
+words. In the opposite direction a bound on the number of rotation
+intervals visited by a random window shows that the frequency-weighted
+average, unlike the equal-weight average, obeys the uniform criterion.
+For $1\le q\le n$ a second estimate bounds the probability of more
+than $nq$ distinct substrings in a window by the frequency of exceptional
+length-$q$ blocks times the number of their possible starts.
+Lean verifies an explicit counterexample, the common-family
+construction and both directions of the bounded-exponent criterion.
+\end{abstract}
+
+\section{One minimum and two means}
+
+An abelian square is a nonempty word whose two halves are permutations
+of one another. Write $\AS(v)$ for the number of distinct abelian
+squares occurring as contiguous factors of $v$. We count different
+strings, not occurrences or classes under permutation.
+For an infinite word $s$ with set $\Fac_n$ of length-$n$ factors, put
+\[
+ M(n)=\min_{v\in\Fac_n}\AS(v),\quad
+ U(n)=\frac{\sum_{v\in\Fac_n}\AS(v)}{|\Fac_n|},\quad
+ W(n)=\sum_{v\in\Fac_n}\nu(v)\AS(v),
+\]
+where $\nu(v)$ is the limiting frequency of starts of $v$. We use
+$W$ only for Sturmian words, for which these frequencies exist.
+All three quantities are at most $n(n+1)/2$. In $U$, a rare word
+gets the same weight as a frequent one; in $W$, it does not.
+
+In Dagstuhl Seminar 14111, Gabriele Fici \cite[\S3.5, p.~35,
+Definition 1 and Question 4]{Dag} asks whether $M(n)=\Theta(n^2)$
+for every Sturmian word. Equivalently, must every such $s$ admit
+$c_s>0$ and $N_s$ such that for all $n\ge N_s$ and all starts $a\ge0$,
+$\AS(s[a,a+n))\ge c_s n^2$? The answer is known to be no. The name
+\emph{abelian-square-rich} changes meaning between the report and
+the later work \cite{FM,FMS} (see also \cite[Definitions 4--5]{FP}):
+there it refers to $U$, while
+\emph{uniformly} rich refers to $M$. The conclusion of
+\cite[\S6, p.~17 of the author version]{FMS} asks about $U$ for
+unbounded partial quotients. We use the asymptotic convention in
+the report: lower bounds hold for all sufficiently large $n$,
+with constants allowed to depend on $s$. Taken literally for every
+$n$, a positive quadratic lower bound in Definitions 2--3 of
+\cite{FMS} fails already at $n=1$.
+
+\begin{theorem}\label{main}
+Let $s$ be a Sturmian word of slope $\alpha$.
+\begin{enumerate}
+\item There is an integer $B>0$ such that for $n\ge 5B$,
+writing $m=\lfloor n/5\rfloor$, some $m$ distinct members of $\Fac_n$
+all contain the same $\lfloor m/B\rfloor^2$ distinct abelian squares.
+In particular $U(n)=\Theta(n^2)$ for every such $s$.
+\item The following conditions are equivalent:
+\[
+ M(n)=\Theta(n^2),\qquad W(n)=\Theta(n^2),\qquad
+ \alpha\text{ has bounded partial quotients}.
+\]
+If the last condition fails, $\liminf W(n)/n^2=0$.
+\end{enumerate}
+\end{theorem}
+
+The equivalence for $M$ is the known result
+\cite[Corollary 26]{FMS}. The common set in part 1 and the comparison
+with frequency weighting are additional statements, not requirements
+of Question 4. Question 5 of the report concerns different Parikh
+vectors and is not treated here.
+
+We use classical characterizations as in \cite[\S5]{FMS}.
+A one-sided binary word is Sturmian exactly when it is not eventually
+periodic and is balanced: the numbers of ones in any two factors of
+the same length differ by at most one. Then $|\Fac_n|=n+1$. Its
+language is that of an irrational rotation of slope $0<\alpha<1$.
+Bounded partial quotients are equivalent to bounded exponent:
+there exists a positive integer $K$ such that no factor of period
+$d>0$ has length at least $Kd$.
+
+\section{A common set of squares}
+
+Index letters from zero. The cuts $i,j$ delimit $s[i,j)$, and $F(i)$
+counts ones before cut $i$. Call $i$ good if both $i$ and
+$F(i)$ are even. If $i<j$ are good, then $s[i,j)$ is an abelian square:
+the halves have equal length, their counts of ones differ by at most
+one, and the sum of those counts is even. This is the parity test
+from the report, also \cite[Lemma 13]{FMS}.
+
+\begin{lemma}\label{dense}
+There is an integer $B>0$ such that every $B$ consecutive cuts
+include a good cut.
+\end{lemma}
+\begin{proof}
+Both letters occur infinitely often. Choose a prefix of even length
+$2k$ with at least two of each letter. By balance every length-$2k$
+factor contains both letters. Put $B=2k+2$. Starting at the first
+even cut $z$ in a run of $B$ cuts, all $k+1$ cuts $z+2j$,
+$0\le j\le k$, are still in the run. If none is good then their
+prefix counts are all odd. Each intervening pair is therefore
+$00$ or $11$. Both kinds cannot occur by balance. This gives a
+constant factor of length $2k$, a contradiction.
+\end{proof}
+
+Call $s[x,x+w)$ rigid at scale $m$ if it has no period from $1$
+through $m$. Period $d$ means agreement of letters distance $d$
+apart wherever both belong to the interval.
+
+\begin{lemma}\label{rigid}
+In any word that is not eventually periodic, for every $m\ge1$
+and every $a$ there is $x\ge a$ such that $s[x,x+2m)$ is rigid
+at scale $m$.
+\end{lemma}
+\begin{proof}
+Otherwise every such window has a period at most $m$. Choose a
+period $p\le m$ in the window starting at $a$. It persists under
+every shift to the right by one letter. Indeed, suppose it holds
+at $x$, and let $d\le m$ be a period at $x+1$. For the only new
+comparison, put $y=x+2m$. If $p+d<2m$, then
+\[
+ s[y]=s[y-d]=s[y-d-p]=s[y-p].
+\]
+The first equality uses the new window, the second the old, and
+the last the new one. At the boundary $p+d=2m$ we have $p=d=m$,
+and the first equality alone suffices. Thus the tail from $a$
+would be periodic.
+\end{proof}
+
+\begin{lemma}\label{grid}
+Suppose $x\ge m\ge1$ and $s[x,x+w)$ is rigid at scale $m$,
+where $w\ge 2m$. Then $s[x-m,x+w+m)$ contains at least
+$\lfloor m/B\rfloor^2$ distinct abelian squares, each containing
+the specified central interval.
+\end{lemma}
+\begin{proof}
+Select one good cut from each complete consecutive group of $B$
+cuts on each side, in $[x-m,x)$ and $[x+w,x+w+m)$ respectively.
+Pair every left cut with every right cut.
+
+If two resulting words are equal, their lengths agree. If their
+starts are $i<j$, set $d=j-i\le m$. Each letter of the center
+whose translate by $d$ is still central agrees with that translate:
+they occupy the same relative position in the two words.
+Thus $d$ is a period of the center, impossible. Equal starts force
+equal ends. The same comparison applies to any equal-length windows
+containing the center whose starts differ by at most $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Use Lemma~\ref{rigid} with $a=2m$, and apply Lemma~\ref{grid}
+with $w=2m$. The $m$ length-$n$ windows starting at
+\[
+ x-2m+j,\qquad 0\le j<m,
+\]
+all contain $[x-m,x+3m)$ since $n\ge5m$. They are distinct by the
+last comparison in Lemma~\ref{grid}. In particular
+\[
+ U(n)\ \ge\ \frac{m}{n+1}\fl{m/B}^2.
+\]
+Here $m\ge n/10$ and $\lfloor m/B\rfloor\ge m/(2B)$, so the
+right-hand side is quadratic. No frequency bound is needed.
+\end{proof}
+
+\paragraph{Uniform lower bound.}
+If the exponent is bounded, enlarge $K$ to at least two. In every
+length-$n$ window take $m=\lfloor n/(K+2)\rfloor$ and use the
+central interval of length $Km$ following the first $m$ letters.
+For large $n$ it is rigid at scale $m$, since a period $d\le m$
+would give $Km\ge Kd$. There are at least $m$
+letters left after it. Lemma~\ref{grid} gives $M(n)=\Omega(n^2)$.
+
+\section{Counting the intervals visited by a window}
+
+Use the standard rotation model \cite[\S5]{FMS}, coding the
+orbit of $\rho$ under addition of $\alpha$ by the two intervals
+$[0,1-\alpha)$ and $[1-\alpha,1)$. The length-$l$ word is constant
+on each interval of the circle cut at
+\[
+ e_j=-j\alpha\bmod 1,\qquad 0\le j\le l.
+\]
+Indeed these are exactly the possible coding boundaries at the
+first $l$ positions. Endpoint conventions can be reversed without
+affecting frequencies: an orbit hits each fixed boundary at most
+once. Irrational rotations are equidistributed, so $W(n)$ is
+the expected square count in a length-$n$ window with starting
+phase uniform on the circle. More explicitly, for each fixed $n$ the count is a bounded
+step function of the phase, with only finitely many discontinuities.
+Its orbit average equals its integral, which also equals the finite
+sum defining $W(n)$. We only use the qualitative frequency
+statement, not a rate of convergence.
+
+\begin{proposition}\label{visit}
+For all positive integers $q,n$, with $\delta=\|q\alpha\|$ the
+distance to the nearest integer,
+\[
+ W(n)\le nq+n^2(n+1)\delta.
+\]
+The same upper bound holds for the expected number of \emph{all}
+distinct nonempty factors in such a window.
+\end{proposition}
+\begin{proof}
+For each $j\ge q$ among the endpoints of the length-$l$ partition,
+$e_{j-q}$ lies at distance $\delta$ from $e_j$ in one and the same
+oriented direction, determined by $q\alpha$. Thus the gap immediately
+following $e_j$ in that direction has length at most $\delta$.
+These gaps are distinct. At most $q$ other gaps remain: only endpoints with $j<q$ can
+start an uncontrolled gap. This also covers
+$l<q$.
+
+For a fixed small gap, the probability of a visit by at least one
+of the $n-l+1$ possible starts is at most $(n-l+1)\delta$, by
+translation invariance and the union bound. Independence is neither
+assumed nor needed. The expected number of different length-$l$
+words seen is at most the expected number of gaps visited, hence
+at most $q+(l+1)n\delta$. Sum over $1\le l\le n$.
+\end{proof}
+
+\paragraph{A tail estimate from a different count.}
+Write $D(v)$ for the number of distinct nonempty substrings of $v$,
+and $V$ for a random length-$n$ word sampled with weights $\nu$.
+We can also control how often an entire window has high complexity.
+
+\begin{proposition}\label{defect}
+For $1\le q\le n$ and $\delta=\|q\alpha\|$,
+\[
+ \Pr[D(V)>nq]\ \le\ \Pr[V\text{ does not have period }q]
+ \ \le\ (n-q+1)\delta .
+\]
+In particular
+$\mathbb E D(V)\le nq+\frac{n(n+1)}2(n-q+1)\delta$.
+\end{proposition}
+\begin{proof}
+If $V$ has period $q$, an occurrence of any substring starting
+at offset at least $q$ can be shifted left by $q$ without changing
+its letters. Thus each length gives at most $q$ strings. This is
+the compression principle of \cite[Proposition 6]{FMS}, applied to
+all substrings without requiring $q$ to divide $n$.
+
+Let $b$ be the nearest integer to $q\alpha$. At phase $z\in[0,1)$
+the number of ones in a length-$q$ block is $\lfloor z+q\alpha\rfloor$
+by telescoping the rotation code. It differs from $b$ on a set of
+measure precisely $\delta$: the two possible counts have probabilities
+$1-\{q\alpha\}$ and $\{q\alpha\}$ in increasing order.
+This is the light/heavy partition of \cite[Proposition 3.3]{Heavy}.
+If there is no exceptional block among the $n-q+1$ starts in $V$,
+all sliding length-$q$ counts equal $b$. Comparing consecutive
+counts gives equality of the outgoing and incoming letters, so
+$q$ is an ordinary period. It is essential to use overlapping starts,
+not merely the disjoint blocks of an abelian power. A union bound
+gives the probability estimate. Use $D(V)\le n(n+1)/2$ on the
+exceptional event to finish.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}, part 2]
+Always $M(n)\le W(n)$. For unbounded partial quotients take convergents
+$p_j/q_j$ with $a_{j+1}\to\infty$ along a subsequence. Writing
+$u=[a_{j+1};a_{j+2},\ldots]$, the continued fraction identity
+$\alpha=(p_j u+p_{j-1})/(q_j u+q_{j-1})$ and the unit absolute
+determinant of consecutive convergents give
+\[
+ q_j\|q_j\alpha\|\le q_j|q_j\alpha-p_j|
+ =\frac{q_j}{q_j u+q_{j-1}}\longrightarrow0.
+\]
+Both identities follow by multiplying the matrices with rows
+$(a_i,1)$ and $(1,0)$ starting at $i=0$.
+With $q=q_j$, take $n=\lfloor\sqrt{q/\delta}\rfloor$.
+Then $n/q\ge 1/\sqrt{q\delta}-1/q\to\infty$ and
+$n\delta\le\sqrt{q\delta}\to0$.
+Eventually $q\le n$. Divide the bound of Proposition~\ref{visit}
+by $n^2$ to obtain $W(n)/n^2\le q/n+(n+1)\delta$.
+Alternatively apply Proposition~\ref{defect} and $\AS(V)\le D(V)$.
+This proves the claimed
+liminf, and the bounded case was proved after Lemma~\ref{grid}.
+\end{proof}
+
+For example $\alpha=[0;1,2,3,\ldots]$ gives a negative answer to
+Question 4. At the scales in the proof the large set of words from
+part 1 must have vanishing total frequency: each contributes at
+least a fixed positive multiple of $n^2$ when present. Equal weighting
+cannot be replaced by sampling starting positions.
+
+\section{An integer witness for Question 4}
+
+For a direct construction with no real numbers, start at
+$(p_0,q_0)=(1,2)$. At stage $r\ge0$, abbreviate $p=p_r,q=q_r$ and put
+\[
+ H_r=(r+2)q,\quad L=H_r+1,\qquad
+ (p_{r+1},q_{r+1})=(pL+1,qL).
+\]
+We retain $0<p<q$, and the horizons $H_r$ increase.
+For $0\le t\le H_r$,
+\[
+ \fl{\frac{t(pL+1)}{qL}}=\fl{\frac{tp}{q}},
+\]
+since $(tp\bmod q)L+t<qL$. Hence $F(t)=\lfloor tp_t/q_t\rfloor$
+agrees with the stage-$r$ formula whenever $t\le H_r$: use stability
+from $r$ to $t$ if $r\le t$, or from $t$ to $r$ otherwise.
+Consecutive differences are binary. For any two equal-length
+intervals, choose a common horizon beyond both. Each count for
+length $l$ is then $\lfloor lp/q\rfloor$ or $\lceil lp/q\rceil$.
+This gives balance.
+
+If the tail starting at $a$ has period $d>0$, every $d$ letters
+there have a fixed count $b$. For every $r\ge a+d$, the interval
+$[aq,(a+d)q)$ gives
+\[
+ qb=F((a+d)q)-F(aq)=dp.
+\]
+Indeed $aq\ge a$, both endpoints are at most $H_r$, and the
+interval consists of $q$ consecutive blocks of length $d$.
+At the next stage this would require $qLb=d(pL+1)$, impossible.
+Thus the word is Sturmian.
+
+In the prefix of length $H_r$, a factor starting at $i$ of length
+$l$ is encoded by $(l,ip\bmod q)$: for every $0\le t\le l$
+its prefix count is
+\[
+ F(i+t)-F(i)=\fl{\frac{(ip\bmod q)+tp}{q}}.
+\]
+There are at most $H_r q$ codes for all nonempty strings there.
+Consequently $M(H_r)/H_r^2\le1/(r+2)$. The explicit construction
+checks the original negative answer independently of the frequency
+argument.
+
+\section{Comparison and verification}
+
+The report already gives the parity observation and states the
+bounded-power sufficient condition. Fici and Mignosi
+\cite[Theorem 3 and Corollary 3]{FM} and Fici, Mignosi and Shallit
+\cite[Theorem 24, Lemmas 4--5, Corollary 26]{FMS} estimate counts
+in the language using discrepancy and then use linear recurrence
+to transfer enough factors into every long window. Here the cuts
+are chosen inside a single window. The rigid interval both prevents
+collisions among their strings and distinguishes the larger windows
+sharing them. No linear recurrence is needed for the common family;
+in particular it works even where the bounded-exponent transfer
+does not apply.
+
+One should also compare \cite[Proposition 7]{FMS}: for a
+specially constructed word, linearly many distinct windows share
+a pattern $a^hba^hba^h$ with $h$ a power of two comparable to the
+window length. The passage from a shared pattern to an average
+is not new. That pattern cannot simply be placed in a Sturmian
+word at arbitrary scales: by balance the lengths of constant runs
+are bounded, as in Lemma~\ref{dense}. Instead, propagation of short
+periods forces a rigid center at every scale in any aperiodic tail.
+The center need not have any prescribed letters. The bounded gaps
+between good cuts then supply a quadratic family around it.
+
+For necessity, \cite[Proposition 6]{FMS} bounds the number of
+first occurrences in a high power by moving the starts into the first
+copy. The finite code in our integer check is also a periodic
+compression and is not by itself the method distinction. In contrast,
+Proposition~\ref{visit} controls a random window by the mass of
+short partition intervals without first finding any power. Existence
+of one poor window alone does not bound its probability.
+Proposition~\ref{defect} adds a probability estimate even when using
+periodic compression, by requiring a deviation at a sliding start. Neither
+the equal-weight lower bound nor the frequency estimate follows
+by renaming the minimum. We make no priority claim.
+
+\paragraph{Formal interface.}
+The file \texttt{Key.lean} uses Lean 4.36.0 with Std. A binary word is
+represented by its prefix counts, starting at zero with increments
+zero or one. A block records its length and its full prefix profile,
+extended constantly to the right; first differences recover all its
+letters. A period $d$ is expressed by constancy of the counts in
+sliding length-$d$ windows: subtract consecutive counts to obtain
+agreement at distance $d$, and conversely. The equivalence between
+equal profiles and equal letter strings of the same length is
+\texttt{block\_iff}. The corresponding period tests on intervals and
+tails are \texttt{per\_iff} and \texttt{tail\_iff}. Thus
+\texttt{Sturmian} uses balance and absence of eventual periodicity.
+\texttt{Rich} asks for integers $C,N$ such that every length-$n$
+window with $n\ge N$ contains a duplicate-free list of abelian squares
+of size $h$ with $n^2\le Ch$. This is the lower half of the asymptotic
+condition, equivalent by the trivial upper bound and rounding the
+reciprocal of a positive constant upward.
+
+\texttt{witness}, \texttt{cap}, \texttt{notRich} and
+\texttt{question\_four} prove the full negative answer in this
+interface. \texttt{density}, \texttt{anchor}, \texttt{separate}
+and \texttt{rectangle} implement the cut argument.
+\texttt{common\_family} gives two duplicate-free lists of the
+displayed sizes with every inner word occurring in every outer word;
+\texttt{uniform} proves sufficiency of bounded exponent.
+For the converse, \texttt{rewind} and \texttt{period\_cap}
+bound any duplicate-free list of nonempty substrings in a
+periodic window. If $C,N$ witness richness, take $K=C+N+1$.
+A period $d>0$ in a window of length $n\ge Kd$ would imply
+$n^2\le Cnd<n^2$. This gives \texttt{necessary}, and hence
+\texttt{criterion}. The deterministic part of
+Proposition~\ref{defect} is \texttt{defect}: more than $nq$ strings
+force a count different from any prescribed $b$ somewhere.
+
+The identification of a binary sequence with its cumulative counts,
+the asymptotic interpretation of \texttt{Rich}, classical Sturmian
+characterizations, passage to the mean, rotation frequencies and the
+continued fraction argument are on paper. Starosta \cite{Star} uses
+a mechanical definition in Isabelle/HOL; we import no results from it.
+
+\paragraph{Reproduction.}
+The reproducible inputs are \texttt{Key.lean} and \texttt{check.py}.
+Use a trusted, already installed native Lean 4.36.0 with its bundled
+Std and Python 3. From the directory containing these two files,
+with the native binaries first on the search path, run
+\begin{verbatim}
+unset LEAN_PATH LEAN_SRC_PATH
+lean --version
+lean -j1 Key.lean
+python3 -IB check.py
+\end{verbatim}
+Check that the version is 4.36.0 before running the last two commands.
+The axiom reports for 27 declarations list only standard dependencies:
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Neither check requires Mathlib.
+Prefer the direct commands above to assuming a distribution wrapper
+works offline: a script invoking \texttt{lake env} can resolve external
+dependencies. No such step is needed here.
+
+The regression checks overlapping periods including the equality
+case, substring counts in the first three horizons, common families,
+and exact averages and tail bounds on finite rational rotations.
+These tests are not proofs for irrational slopes.
+Build the PDF separately with Tectonic 0.17.0:
+\begin{verbatim}
+tectonic --only-cached --untrusted paper/main.tex
+\end{verbatim}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Dag}
+G. Fici. \href{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume04/Issue03/DagRep.4.3/DagRep.4.3.pdf\#page=37}{On The Maximum Number of Abelian Squares in a Word}.
+In M. Crochemore, J. D. Currie, G. Kucherov and D. Nowotka (eds.),
+\href{https://doi.org/10.4230/DagRep.4.3.28}{Combinatorics and Algorithmics of Strings
+(Dagstuhl Seminar 14111)}, Dagstuhl Reports 4(3), 28--46, 2014,
+\S3.5, pp.~35--36.
+
+\bibitem{FM}
+G. Fici and F. Mignosi.
+\href{https://arxiv.org/abs/1506.03562}{Words with the maximum number
+of abelian squares}.
+\href{https://doi.org/10.1007/978-3-319-23660-5_11}{WORDS 2015},
+pp.~122--134. Numbering follows arXiv:1506.03562.
+
+\bibitem{FMS}
+G. Fici, F. Mignosi and J. Shallit.
+\href{https://doi.org/10.1016/j.tcs.2017.02.012}{Abelian-square-rich words}.
+Theoretical Computer Science 684 (2017), 29--42.
+Numbering and internal pages refer to the
+\href{https://arxiv.org/pdf/1701.00948}{author version}, arXiv:1701.00948.
+
+\bibitem{Heavy}
+G. Fici, A. Langiu, T. Lecroq, A. Lefebvre, F. Mignosi,
+J. Peltom\"aki and \'E. Prieur-Gaston.
+\href{https://arxiv.org/pdf/1506.02797}{Abelian powers and repetitions
+in Sturmian words}. Author version arXiv:1506.02797, Proposition 3.3.
+
+\bibitem{FP}
+G. Fici and S. Puzynina.
+\href{https://arxiv.org/pdf/2207.09937}{Abelian combinatorics on words:
+a survey}. Author version arXiv:2207.09937, pp.~10--11.
+
+\bibitem{Star}
+\v S. Starosta.
+\href{https://arxiv.org/abs/2303.11445}{Infinite words and morphic
+languages formalized in Isabelle/HOL}. arXiv:2303.11445, 2023.
+\end{thebibliography}
+\end{document}

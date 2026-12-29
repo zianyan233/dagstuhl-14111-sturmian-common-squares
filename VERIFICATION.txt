@@ -1,0 +1,53 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cuts.question_four : ¬∀ (f : Count), Sturmian f → Rich f
+Cuts.common_family {f : Count} (hs : Sturmian f) :
+  ∃ B,
+    0 < B ∧
+      ∀ (n : Nat),
+        5 * B ≤ n →
+          ∃ vs ws,
+            vs.Nodup ∧
+              vs.length = n / 5 / B * (n / 5 / B) ∧
+                ws.Nodup ∧
+                  ws.length = n / 5 ∧
+                    ∀ (u : Block), u ∈ ws → ∃ a, u = block f a n ∧ ∀ (v : Block), v ∈ vs → Inside f a n v
+Cuts.defect {f : Count} (hf : Binary f) {a n d : Nat} (hd : 0 < d) (fit : d ≤ n) (vs : List Block) (hn : vs.Nodup)
+  (hv : ∀ (v : Block), v ∈ vs → Occurs f a n v) (many : n * d < vs.length) (b : Nat) :
+  ∃ i, a ≤ i ∧ i + d ≤ a + n ∧ mass f i d ≠ b
+Cuts.criterion {f : Count} (hs : Sturmian f) : Rich f ↔ Bounded f
+'Cuts.block_iff' depends on axioms: [propext, Quot.sound]
+'Cuts.per_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.preserve' depends on axioms: [propext, Quot.sound]
+'Cuts.stable' depends on axioms: [propext, Quot.sound]
+'Cuts.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.aperiodic' depends on axioms: [propext, Quot.sound]
+'Cuts.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.encode' depends on axioms: [propext, Quot.sound]
+'Cuts.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.notRich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.question_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.square' depends on axioms: [propext, Quot.sound]
+'Cuts.propagate' depends on axioms: [propext, Quot.sound]
+'Cuts.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.separate' depends on axioms: [propext, Quot.sound]
+'Cuts.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.popular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.common_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.rewind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.period_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjacent periods / boundary / substring tests: 412 126 18434
+Distinct substrings at horizons 4, 30, 1240: [7, 134, 288919]
+Common-family grids: 9
+Rational phase test (p,den,n), equal / weighted: (13, 34, 17) 64/3 363/17
+Rational phase test (p,den,n), equal / weighted: (29, 70, 19) 119/5 853/35
+Rational phase test (p,den,n), equal / weighted: (101, 3031, 24) 216/25 3984/433
+Tail and expectation bounds: 60
+exit=0
