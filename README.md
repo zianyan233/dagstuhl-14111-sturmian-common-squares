@@ -1,5 +1,7 @@
 # Abelian squares shared by Sturmian factors
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25834875)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Fici, Dagstuhl Seminar 14111, §3.5, Question 4, p. 35](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume04/Issue03/DagRep.4.3/DagRep.4.3.pdf#page=37). Another proof of the known negative answer and uniform criterion [Fici–Mignosi–Shallit, Corollary 26](https://arxiv.org/pdf/1701.00948#page=17). Additional results: for every Sturmian word, at least floor(n/5) distinct length-n factors share a quadratic-size set of distinct abelian squares for all sufficiently large n. Thus the equal-weight mean is asymptotically quadratic, including the unbounded case asked about in §6 of that later paper. This does not assert a positive bound at n = 1. The frequency-weighted mean, like the minimum, is quadratic exactly for bounded partial quotients. Counts are of strings, not Parikh classes. No priority claim. For 1 ≤ q ≤ n the frequency of length-n windows with more than nq distinct nonempty substrings is at most (n−q+1) times the distance from qα to the nearest integer.
